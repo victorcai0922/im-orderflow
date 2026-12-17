@@ -1,0 +1,30 @@
+{
+  "python": "python3",
+  "day_start": "08:55",
+  "day_stop": "15:00",
+  "night_start": "20:20",
+  "max_restarts": 3,
+  "notify_config": "im_simnow.json",
+  "holidays": ["2027-01-01", "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-11", "2027-02-12",
+               "2027-04-05", "2027-05-03", "2027-05-04", "2027-05-05", "2027-06-09", "2027-09-15",
+               "2027-10-01", "2027-10-04", "2027-10-05", "2027-10-06", "2027-10-07"],
+  "tasks": {
+    "trend": {
+      "enabled": false,
+      "cmd": "trend_daily.py",
+      "file": "trend.json",
+      "date_key": "data_date",
+      "ready": "17:30",
+      "windows": [["17:30", "20:10"], ["08:46", "08:53"]],
+      "retry_min": 15,
+      "timeout_sec": 300,
+      "log": "logs/trend.log"
+    }
+  },
+  "products": {
+    "im": {
+      "enabled": true,
+      "cmd": "im_trader.py trade --config im_simnow.json --env simnow"
+    }
+  }
+}

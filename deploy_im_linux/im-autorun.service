@@ -1,0 +1,21 @@
+# systemd 服务：IM 自动启停守护进程（以 root 运行；按需改 User）。改 WorkingDirectory 后：
+#   sudo cp im-autorun.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl enable --now im-autorun && journalctl -u im-autorun -f
+[Unit]
+Description=IM orderflow autorun (SimNow)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/im_orderflow
+Environment=PYTHONUNBUFFERED=1 TZ=Asia/Shanghai LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+ExecStart=/opt/im_orderflow/venv/bin/python -u autorun.py
+Restart=always
+RestartSec=10
+# 只结束守护进程本身：交易子进程不跟着被杀（守护进程重启后按 pid 文件接管，到点照常 Ctrl+C 平仓退出）
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+{
+  "ctp": {
+    "td_front": "tcp://182.254.243.31:30001",
+    "front": "tcp://182.254.243.31:30011",
+    "broker_id": "9999",
+    "user_id": "YOUR_SIMNOW_ACCOUNT",
+    "investor_id": "YOUR_SIMNOW_ACCOUNT",
+    "password": "YOUR_PASSWORD",
+    "app_id": "simnow_client_test",
+    "auth_code": "0000000000000000",
+    "flow_dir": "./ctp_flow_im"
+  },
+  "instrument": "IM2701",
+  "spread_leg": "IM2703",
+  "output_dir": "./out_im",
+  "notify": {
+    "wecom_webhook": "",
+    "mention_mobiles": [],
+    "min_interval": 3,
+    "prefix": "IM日内"
+  },
+  "strategy": {
+    "lots": 1,
+    "min_net_rr": 1.0,
+    "max_stops": 3,
+    "spot": 0,
+    "pullback_live": true
+  },
+  "trading": {
+    "lots": 1,
+    "max_position": 1,
+    "max_daily_open": 2,
+    "max_daily_loss": 15000
+  },
+  "compliance": {
+    "cancel_limit": 400
+  }
+}

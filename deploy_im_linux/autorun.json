@@ -1,0 +1,16 @@
+{
+  "python": "venv/bin/python",
+  "day_start": "08:55",
+  "day_stop": "15:00",
+  "night_start": "20:20",
+  "max_restarts": 3,
+  "notify_config": "im_simnow.json",
+  "holidays": ["2027-01-01"],
+  "tasks": {},
+  "products": {
+    "im": {
+      "enabled": true,
+      "cmd": "im_trader.py trade --config im_simnow.json --env simnow"
+    }
+  }
+}

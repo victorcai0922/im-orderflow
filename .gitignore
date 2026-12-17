@@ -1,0 +1,24 @@
+# 真实配置 / 密钥：只提交 *.example.json
+*simnow.json
+!*.example.json
+*live*.json
+ctp_config*.json
+tushare_token.txt
+.env
+# 运行产物
+out_*/
+ctp_flow*/
+logs/
+run/
+reports/
+trend.json
+*.csv
+*.log
+*.con
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+.DS_Store
+.idea/
+KILL
